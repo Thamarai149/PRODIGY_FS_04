@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2 id="authTitle">Login</h2>
+            <form id="authForm">
+                <div id="usernameField" class="form-group" style="display: none;">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" id="authSubmit">Login</button>
+            </form>
+            <p id="authSwitch">
+                Don't have an account? <a href="#" id="switchAuth">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div id="chatApp" class="chat-app" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="user-info">
+                <img id="userAvatar" src="https://via.placeholder.com/40" alt="Avatar">
+                <div class="user-details">
+                    <span id="userName">User</span>
+                    <span id="userStatus" class="status online">Online</span>
+                </div>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="rooms">
+                    <i class="fas fa-comments"></i> Rooms
+                </button>
+                <button class="tab-btn" data-tab="users">
+                    <i class="fas fa-users"></i> Users
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <!-- Rooms Tab -->
+                <div id="roomsTab" class="tab-pane active">
+                    <div class="section-header">
+                        <h3>Chat Rooms</h3>
+                        <button id="createRoomBtn" class="create-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div id="roomsList" class="rooms-list"></div>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="usersTab" class="tab-pane">
+                    <div class="section-header">
+                        <h3>Online Users</h3>
+                    </div>
+                    <div id="usersList" class="users-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-chat">
+            <div class="chat-header">
+                <div class="chat-info">
+                    <h3 id="chatTitle">Select a room or user</h3>
+                    <span id="chatSubtitle"></span>
+                </div>
+                <div class="chat-actions">
+                    <button id="chatMenuBtn" class="menu-btn">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="messagesContainer" class="messages-container">
+                <div class="welcome-message">
+                    <i class="fas fa-comments"></i>
+                    <h3>Welcome to Real-Time Chat</h3>
+                    <p>Select a room or start a private conversation to begin chatting</p>
+                </div>
+            </div>
+
+            <div id="typingIndicator" class="typing-indicator" style="display: none;">
+                <span id="typingText"></span>
+            </div>
+
+            <div class="message-input-container">
+                <div class="message-input">
+                    <button id="attachBtn" class="attach-btn">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="fileInput" style="display: none;" multiple>
+                    <input type="text" id="messageInput" placeholder="Type a message..." disabled>
+                    <button id="sendBtn" class="send-btn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div id="createRoomModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Room</h3>
+                <button class="close-btn" onclick="closeModal('createRoomModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createRoomForm">
+                <div class="form-group">
+                    <input type="text" id="roomName" placeholder="Room Name" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="roomDescription" placeholder="Room Description (optional)"></textarea>
+                </div>
+                <div class="form-group">
+                    <select id="roomType">
+                        <option value="public">Public Room</option>
+                        <option value="private">Private Room</option>
+                    </select>
+                </div>
+                <button type="submit">Create Room</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- File Preview Modal -->
+    <div id="filePreviewModal" class="modal">
+        <div class="modal-content file-preview">
+            <div class="modal-header">
+                <h3>File Preview</h3>
+                <button class="close-btn" onclick="closeModal('filePreviewModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="filePreviewContent"></div>
+            <div class="file-actions">
+                <button id="sendFileBtn" class="send-file-btn">Send File</button>
+                <button onclick="closeModal('filePreviewModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
